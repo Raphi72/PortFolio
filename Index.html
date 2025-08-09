@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">💼 MonPortfolio</div>
+        <ul>
+            <li><a href="#about" onclick="scrollToSection('about')">À propos</a></li>
+            <li><a href="#portfolio" onclick="scrollToSection('portfolio')">Projets</a></li>
+            <li><a href="#skills" onclick="scrollToSection('skills')">Compétences</a></li>
+            <li><a href="#contact" onclick="scrollToSection('contact')">Contact</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Basculer entre mode sombre et clair">
+            <span class="theme-icon">🌙</span>
+        </button>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Je suis <span class="highlight">Raphaël Salé</span></h1>
+        <h2 class="subtitle">Étudiant en informatique & Créateur d'expériences numériques</h2>
+        <p class="tagline">Du code élégant, des interfaces modernes, et des solutions qui font la différence.</p>
+        <button onclick="scrollToPortfolio()">
+            Voir mes projets
+        </button>
+    </div>
+    <div class="hero-image">
+        <img src="Photo de profil.png" alt="Photo de profil">
+    </div>
+</section>
+
+
+<section id="about">
+    <h2>À propos</h2>
+    <div class="about-container">
+        <div class="about-card">
+            <div class="about-icon">🎓</div>
+            <h3>Formation</h3>
+            <p>Étudiant en Intelligence artificielle à Aivancity avec une détermination d'apprendre la compétence de demain.</p>
+        </div>
+        
+        <div class="about-card">
+            <div class="about-icon">🔍</div>
+            <h3>Curiosité</h3>
+            <p>Curieux et touche-à-tout, j'aime explorer et apprendre dans des domaines variés : développement web, montage vidéo, retouche photo, mais aussi histoire, philosophie, langues et sciences.</p>
+        </div>
+        
+        <div class="about-card">
+            <div class="about-icon">💡</div>
+            <h3>Approche</h3>
+            <p>Je ne me contente pas de survoler les sujets : j'aime comprendre en profondeur et trouver des solutions créatives aux problèmes.</p>
+        </div>
+        
+        <div class="about-card">
+            <div class="about-icon">⚡</div>
+            <h3>Polyvalence</h3>
+            <p>À l'aise dans la technique pure (code, réglages précis, outils créatifs) que dans la réflexion plus large, que ce soit pour un projet artistique, un dossier de recherche ou un exercice pédagogique.</p>
+        </div>
+    </div>
+    
+    <div class="about-motto">
+        <div class="motto-content">
+            <span class="motto-icon">🚀</span>
+            <h3>Mon moteur ?</h3>
+            <p>La polyvalence, la curiosité et l'envie constante d'améliorer ce que je crée.</p>
+        </div>
+    </div>
+</section>
+
+<section id="portfolio">
+    <h2>Mes Projets</h2>
+    <div class="portfolio">
+        <div class="portfolio-card" onclick="showProjectModal('projet1')">
+            <div class="card-content">
+                <h3>Générateur de Mots de Passe</h3>
+                <p class="card-preview">Application Python avec interface graphique pour créer et stocker des mots de passe sécurisés.</p>
+                <div class="card-icon">🔐</div>
+            </div>
+        </div>
+        
+        <div class="portfolio-card" onclick="showProjectModal('projet2')">
+            <div class="card-content">
+                <h3>FileSharePoint</h3>
+                <p class="card-preview">Solution de partage de fichiers temporaire et sécurisée développée en Python avec Flask.</p>
+                <div class="card-icon">📁</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modals pour les projets -->
+<div id="projectModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div class="modal-header">
+            <h2 id="modalTitle"></h2>
+        </div>
+        <div class="modal-body">
+            <div class="project-gallery">
+                <div id="projectImages" class="image-container">
+                    <!-- Les images seront ajoutées dynamiquement -->
+                </div>
+                <div class="gallery-nav">
+                    <button class="nav-btn prev-btn" onclick="changeImage(-1)">&#10094;</button>
+                    <button class="nav-btn next-btn" onclick="changeImage(1)">&#10095;</button>
+                </div>
+            </div>
+            <div class="project-description">
+                <h3>Description du projet</h3>
+                <p id="modalDescription"></p>
+                <div class="project-details">
+                    <div class="tech-stack">
+                        <h4>Technologies utilisées</h4>
+                        <div id="modalTechStack" class="tech-tags"></div>
+                    </div>
+                    <div class="project-links">
+                        <h4>Liens</h4>
+                        <div id="modalLinks" class="link-buttons"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="skills">
+    <h2>Compétences</h2>
+    <div class="skills">
+        <div class="skill">HTML / CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Python</div>
+        <div class="skill">SQL</div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <form id="contact-form" action="https://formspree.io/f/xzzvyban" method="POST">
+        <div class="form-group">
+            <label for="name">Votre nom</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Votre email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit">Envoyer</button>
+    </form>
+    
+    <!-- Message de confirmation -->
+    <p id="form-message" style="display:none; color: green; margin-top: 10px; text-align: center;">
+        ✅ Message envoyé avec succès !
+    </p>
+</section>
+  
+  <script>
+  document.getElementById("contact-form").addEventListener("submit", async function(event) {
+      event.preventDefault(); // Empêche le rechargement/redirection
+  
+      let form = event.target;
+      let data = new FormData(form);
+  
+      try {
+          let response = await fetch(form.action, {
+              method: form.method,
+              body: data,
+              headers: { 'Accept': 'application/json' }
+          });
+  
+          if (response.ok) {
+              document.getElementById("form-message").style.display = "block";
+              form.reset(); // Vide le formulaire
+          } else {
+              alert("❌ Une erreur est survenue, veuillez réessayer.");
+          }
+      } catch (error) {
+          alert("❌ Impossible d'envoyer le message. Vérifiez votre connexion.");
+      }
+  });
+  </script>
+  
+
+
+<footer>
+    <p>&copy; 2025 MonPortfolio | 
+        <a href="https://www.linkedin.com/in/raphaël-salé-1b7210379"  target="_blank">LinkedIn</a> 
+        <a href="https://github.com/Raphi72" target="_blank">GitHub</a>
+    </p>
+</footer>
+
+<script src="test 1.js"></script>
+</body>
+</html>
